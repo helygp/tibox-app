@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Tibox",
+    "slug": "tibox-app",
+    "version": "1.0.0",
+    "scheme": "tibox",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mytibox.app"
+    },
+    "android": {
+      "package": "com.mytibox.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#7AC143",
+        "foregroundImage": "./assets/icon.png"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-camera",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Tibox precisa acessar suas fotos para criar o presente."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
