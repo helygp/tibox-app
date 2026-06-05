@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tibox — Especificação Funcional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green: #7AC143;
+    --green-dk: #59951F;
+    --green-deep: #4C8019;
+    --blue: #2E6FB5;
+    --cyan: #2BABE2;
+    --coral: #EF6B5E;
+    --ink: #2B2D2A;
+    --charcoal: #3A3B3D;
+    --dim: #5E635A;
+    --mute: #8A8F84;
+    --line: #E4E8DE;
+    --line-soft: #EEF1EA;
+    --soft-green: #F1F8E9;
+    --page: #FFFFFF;
+    --bg: #E9EEE3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--page);
+    margin: 14px auto;
+    padding: 22mm 20mm 18mm;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(40,50,30,0.10);
+  }
+  .page::after {
+    content: attr(data-pg);
+    position: absolute; bottom: 11mm; right: 20mm;
+    font-family: "JetBrains Mono", monospace; font-size: 8.5px;
+    color: var(--mute); letter-spacing: 1px;
+  }
+  .footer-brand {
+    position: absolute; bottom: 11mm; left: 20mm;
+    font-family: "JetBrains Mono", monospace; font-size: 8.5px;
+    color: var(--mute); letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  /* ── Wordmark + smile ── */
+  .wm { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+  .wm-text { font-family: "Quicksand", sans-serif; font-weight: 700; color: var(--charcoal); }
+  .smile { display: block; }
+
+  /* ── Cover ── */
+  .cover { display: flex; flex-direction: column; min-height: 257mm; }
+  .cover-top { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .mark {
+    width: 74px; height: 74px; border-radius: 19px;
+    background: linear-gradient(135deg, #8FD14F 0%, #7AC143 50%, #62A82E 100%);
+    box-shadow: 0 10px 26px rgba(122,193,67,0.40);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 30px;
+  }
+  .cover h1 {
+    font-family: "Quicksand", sans-serif; font-weight: 700;
+    font-size: 52px; line-height: 1.02; letter-spacing: -1.5px;
+    color: var(--ink); margin-bottom: 14px;
+  }
+  .cover h1 .accent { color: var(--green-dk); }
+  .cover .sub { font-size: 17px; color: var(--dim); line-height: 1.5; max-width: 135mm; font-weight: 500; }
+  .cover-meta {
+    margin-top: 34px; display: grid; grid-template-columns: repeat(3, auto);
+    gap: 30px; padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .cover-meta .k { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 1.4px; color: var(--mute); text-transform: uppercase; margin-bottom: 5px; }
+  .cover-meta .v { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .cover-foot { display: flex; align-items: flex-end; justify-content: space-between; }
+  .legend { font-size: 12px; color: var(--dim); }
+  .legend .chip { display: inline-flex; align-items: center; gap: 6px; }
+  .wrench { display: inline-block; }
+
+  /* ── Section heading ── */
+  .sec-label {
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--green-dk);
+    font-weight: 500; margin-bottom: 8px;
+  }
+  h2.sec {
+    font-family: "Quicksand", sans-serif; font-weight: 700;
+    font-size: 26px; letter-spacing: -0.7px; color: var(--ink);
+    margin-bottom: 6px; padding-bottom: 0;
+    display: flex; align-items: center; gap: 11px;
+  }
+  h2.sec .num {
+    width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+    background: var(--soft-green); color: var(--green-dk);
+    font-size: 14px; font-weight: 700; font-family: "Plus Jakarta Sans";
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sec-intro { font-size: 13.5px; color: var(--dim); line-height: 1.55; margin: 10px 0 20px; max-width: 150mm; }
+  .divider { height: 3px; width: 46px; background: var(--green); border-radius: 2px; margin-bottom: 22px; }
+
+  /* ── Screen blocks ── */
+  .screen { margin-bottom: 17px; break-inside: avoid; }
+  .screen-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 9px; }
+  .screen-tag {
+    font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 500;
+    color: #fff; background: var(--charcoal); padding: 3px 8px; border-radius: 6px;
+    letter-spacing: 0.5px; flex-shrink: 0;
+  }
+  .screen-tag.pub { background: var(--blue); }
+  .screen-tag.b2b { background: var(--cyan); }
+  .screen-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; color: var(--ink); }
+  ul.feat { list-style: none; padding-left: 0; }
+  ul.feat li {
+    position: relative; padding-left: 18px; margin-bottom: 6px;
+    font-size: 12.7px; line-height: 1.5; color: var(--ink);
+  }
+  ul.feat li::before {
+    content: ''; position: absolute; left: 2px; top: 7px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+  }
+  ul.feat li.sub { padding-left: 32px; color: var(--dim); font-size: 12px; }
+  ul.feat li.sub::before { left: 18px; top: 7px; width: 4px; height: 4px; background: var(--mute); }
+  .feat b { font-weight: 700; }
+  .todo {
+    display: inline-block; font-size: 10px; font-weight: 700; color: var(--green-deep);
+    background: var(--soft-green); border: 1px solid #CDE6AE; border-radius: 5px;
+    padding: 0px 5px; margin-left: 4px; letter-spacing: 0.3px; vertical-align: 1px;
+  }
+  .validation {
+    font-size: 11.5px; color: var(--coral); font-weight: 600; margin-top: 3px;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+
+  /* transversal cards */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .tcard {
+    border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px;
+    break-inside: avoid;
+  }
+  .tcard .t { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
+  .tcard .d { font-size: 11.8px; color: var(--dim); line-height: 1.45; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* journey banner */
+  .journey {
+    border-radius: 14px; padding: 14px 18px; margin: 0 0 22px;
+    display: flex; align-items: center; gap: 14px; break-inside: avoid;
+  }
+  .journey.a { background: var(--soft-green); }
+  .journey.b { background: #EAF2FB; }
+  .journey.c { background: #E8F7FC; }
+  .journey .ji {
+    width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Quicksand"; font-weight: 700; font-size: 18px; color: #fff;
+  }
+  .journey.a .ji { background: var(--green); }
+  .journey.b .ji { background: var(--blue); }
+  .journey.c .ji { background: var(--cyan); }
+  .journey .jt { font-family: "Quicksand"; font-weight: 700; font-size: 17px; letter-spacing: -0.4px; color: var(--ink); }
+  .journey .jd { font-size: 12px; color: var(--dim); margin-top: 2px; }
+
+  /* build table */
+  table.build { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  table.build th {
+    text-align: left; font-family: "JetBrains Mono", monospace; font-size: 9px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute);
+    padding: 0 0 9px; border-bottom: 2px solid var(--green);
+  }
+  table.build td { padding: 9px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; font-size: 12.3px; line-height: 1.45; }
+  table.build td.area { font-weight: 700; color: var(--green-dk); width: 38%; padding-right: 16px; }
+  table.build td.desc { color: var(--ink); }
+
+  .closing { background: var(--ink); color: #F2F5EF; border-radius: 16px; padding: 24px 26px; margin-top: 26px; break-inside: avoid; }
+  .closing .ct { font-family: "Quicksand"; font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+  .closing .cd { font-size: 13px; color: rgba(242,245,239,0.75); line-height: 1.55; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; break-after: page; min-height: 297mm; }
+    .page:last-child { break-after: auto; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ░░ PAGE 1 — COVER ░░ -->
+<section class="page" data-pg="01">
+  <div class="cover">
+    <div class="cover-top">
+      <div class="mark">
+        <svg width="42" height="21" viewBox="0 0 120 60"><path d="M7 9 C 42 4 78 4 113 9 C 109 53 92 57 60 57 C 28 57 11 53 7 9 Z" fill="#fff"/></svg>
+      </div>
+      <h1>Tibox<br /><span class="accent">Especificação Funcional</span></h1>
+      <p class="sub">Mapa completo de funcionalidades do produto, organizado pela jornada do usuário. Documento de handoff para desenvolvimento, baseado no protótipo navegável.</p>
+
+      <div class="cover-meta">
+        <div><div class="k">Produto</div><div class="v">Tibox · App de presentes</div></div>
+        <div><div class="k">Versão</div><div class="v">Protótipo v0.1</div></div>
+        <div><div class="k">Telas mapeadas</div><div class="v">13 + componentes</div></div>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <div class="legend">
+        <div class="chip"><span class="todo" style="margin:0;">🔧 A construir</span></div>
+        <div style="margin-top:8px; color:var(--dim); max-width:120mm; font-size:11.5px; line-height:1.5;">A marca <b>🔧</b> indica funcionalidades hoje <b>simuladas</b> no protótipo, que precisam de implementação real (backend, IA, integrações).</div>
+      </div>
+      <div class="wm">
+        <span class="wm-text" style="font-size:24px;">tibox</span>
+        <svg class="smile" width="26" height="13" viewBox="0 0 120 60" style="margin-top:2px;"><path d="M7 9 C 42 4 78 4 113 9 C 109 53 92 57 60 57 C 28 57 11 53 7 9 Z" fill="#7AC143"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="footer-brand">Tibox · Documento interno</div>
+</section>
+
+<!-- ░░ PAGE 2 — OVERVIEW + TRANSVERSAL ░░ -->
+<section class="page" data-pg="02">
+  <div class="sec-label">Contexto</div>
+  <h2 class="sec">Visão geral do produto</h2>
+  <div class="divider"></div>
+  <p class="sec-intro" style="max-width:none;"><b>Tibox</b> é um app para criar e enviar presentes que emocionam: um <b>miniclipe gerado por IA</b> (a partir de fotos + música + mensagem), opcionalmente combinado com um <b>presente físico de parceiro local</b> (flores, bolo, item ou experiência). O destinatário recebe um <b>link único + QR code</b> e desbloqueia o presente digitando uma <b>senha de 4 dígitos no "disco" da Tibox</b>. O produto tem dois lados: quem <b>envia</b> (app completo, com login) e quem <b>recebe</b> (página pública, sem login).</p>
+
+  <div style="height:6px;"></div>
+  <div class="sec-label">Vale para o app inteiro</div>
+  <h2 class="sec">Funcionalidades transversais</h2>
+  <div class="divider"></div>
+
+  <div class="grid2">
+    <div class="tcard">
+      <div class="t"><span class="dot" style="background:var(--green);"></span>Tema claro / escuro</div>
+      <div class="d">Alternância de tema com preferência <b>persistida</b> entre sessões. <span class="todo">🔧 vincular à conta</span></div>
+    </div>
+    <div class="tcard">
+      <div class="t"><span class="dot" style="background:var(--blue);"></span>Navegação inferior</div>
+      <div class="d">4 abas — Início, Criar (botão central), Agenda, Perfil. Visível nas telas Home, Agenda e Perfil.</div>
+    </div>
+    <div class="tcard">
+      <div class="t"><span class="dot" style="background:var(--cyan);"></span>Estado do presente</div>
+      <div class="d">Todos os campos das etapas fluem entre telas e ficam guardados. <span class="todo">🔧 persistência real + rascunhos</span></div>
+    </div>
+    <div class="tcard">
+      <div class="t"><span class="dot" style="background:var(--coral);"></span>Apresentação</div>
+      <div class="d">A moldura de celular e o navegador "Telas · 13" são só do protótipo — não fazem parte do produto.</div>
+    </div>
+  </div>
+
+  <div class="closing" style="margin-top:24px;">
+    <div class="ct">Como ler este documento</div>
+    <div class="cd">As funcionalidades estão organizadas em três jornadas: <b>A —</b> quem envia o presente (o app completo), <b>B —</b> quem recebe (página pública), e <b>C —</b> o parceiro local (lead B2B). A página final resume tudo que precisa ser construído de verdade.</div>
+  </div>
+  <div class="footer-brand">Tibox · Especificação funcional</div>
+</section>
+
+<!-- ░░ PAGE 3 — JOURNEY A (part 1) ░░ -->
+<section class="page" data-pg="03">
+  <div class="journey a">
+    <div class="ji">A</div>
+    <div><div class="jt">Jornada A · Quem envia o presente</div><div class="jd">App completo, com login — do onboarding à entrega do presente.</div></div>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">01</span><span class="screen-title">Onboarding / Login</span></div>
+    <ul class="feat">
+      <li>Logo animado + tagline "Presentes que emocionam, entregues na hora certa".</li>
+      <li><b>Entrar com Google</b> <span class="todo">🔧 OAuth</span> e <b>Entrar com email</b> <span class="todo">🔧</span>.</li>
+      <li>Link para <b>Termos</b> <span class="todo">🔧</span>. Ao autenticar, segue para a Home.</li>
+    </ul>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">02</span><span class="screen-title">Home (Início)</span></div>
+    <ul class="feat">
+      <li>Saudação personalizada + avatar do usuário.</li>
+      <li><b>Card-herói "Crie um presente que emociona"</b> → inicia o fluxo de criação.</li>
+      <li><b>"Seus presentes"</b> — histórico com status <b>Agendado / Aberto / Entregue</b>. <span class="todo">🔧 dados reais + "Ver todos"</span></li>
+      <li><b>"Aniversários próximos"</b> — carrossel de pessoas com contagem de dias; link para a Agenda. <span class="todo">🔧 agenda/contatos</span></li>
+    </ul>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">03</span><span class="screen-title">Criar · Etapa 1 — Destinatário</span></div>
+    <ul class="feat">
+      <li>Campos: <b>Nome</b>, <b>Aniversário</b> (data), <b>Relação</b> (chips: Amigo / Família / Colega / Amor / Outro).</li>
+      <li><span class="validation">⚠ Validação: "Continuar" desabilitado até nome + relação preenchidos.</span></li>
+    </ul>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">04</span><span class="screen-title">Criar · Etapa 2 — Mídia</span></div>
+    <ul class="feat">
+      <li>Grade 3×3 para <b>até 9 fotos</b> ou um vídeo curto.</li>
+      <li><b>Tirar foto agora</b> <span class="todo">🔧 câmera</span> e <b>Escolher da galeria</b> <span class="todo">🔧 upload</span>.</li>
+      <li>Contador "X/9 adicionadas". <span class="todo">🔧 upload e armazenamento real</span></li>
+    </ul>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">05</span><span class="screen-title">Criar · Etapa 3 — Tipo de presente</span></div>
+    <ul class="feat">
+      <li><b>Seletor de cidade</b> que filtra a disponibilidade das opções. <span class="todo">🔧 geolocalização</span></li>
+      <li>5 tipos: <b>Tibox Digital</b> (grátis), <b>+ Flores</b>, <b>+ Bolo</b>, <b>+ Experiência</b> (bloqueado / "Em breve"), <b>+ Presente físico</b>.</li>
+      <li class="sub">Cada um com preço e badge de disponibilidade regional. <span class="todo">🔧 catálogo, preços e disponibilidade do backend</span></li>
+      <li>Link <b>"Seja um parceiro →"</b> abre o formulário (Jornada C).</li>
+    </ul>
+  </div>
+
+  <div class="footer-brand">Tibox · Jornada A</div>
+</section>
+
+<!-- ░░ PAGE 4 — JOURNEY A (part 2) ░░ -->
+<section class="page" data-pg="04">
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">06</span><span class="screen-title">Criar · Etapa 4a — Estilo do clipe</span></div>
+    <ul class="feat">
+      <li><b>Clima:</b> Emotivo / Alegre / Engraçado / Romântico.</li>
+      <li><b>Estilo musical:</b> Pop / Sertanejo / Gospel / Instrumental / Surprise me.</li>
+      <li><b>Mensagem especial</b> — texto livre, opcional.</li>
+      <li><span class="validation">⚠ Validação: exige clima + gênero.</span></li>
+    </ul>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">07</span><span class="screen-title">Criar · Etapa 4b — Entrega</span></div>
+    <ul class="feat">
+      <li><b>Modo:</b> "Enviar agora" ou "Agendar" (com seletor de data).</li>
+      <li><b>Notificar pelo WhatsApp</b> (toggle) → pede o WhatsApp do destinatário. <span class="todo">🔧 integração real</span></li>
+      <li><b>Senha de abertura da Tibox</b> — código de 4 dígitos usado pelo destinatário no disco. <span class="todo">🔧</span></li>
+      <li>Se o presente for físico (flores/bolo/item): pede <b>Endereço de entrega</b>.</li>
+      <li>CTA: <b>"Gerar meu presente com IA"</b>.</li>
+    </ul>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">08</span><span class="screen-title">Gerando (Loading)</span></div>
+    <ul class="feat">
+      <li>Etapas sequenciais: "Analisando fotos → Compondo a música → Montando o clipe".</li>
+      <li><span class="todo">🔧 Hoje é temporizado/fake. Precisa do pipeline real de geração por IA (vídeo + música + render).</span></li>
+    </ul>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag">09</span><span class="screen-title">Pronto</span></div>
+    <ul class="feat">
+      <li><b>Player de preview</b> do clipe (vertical 9:13). <span class="todo">🔧 reprodução real</span></li>
+      <li>Selo "Agendado para [data]".</li>
+      <li><b>Link único + QR code</b> (<span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;">mytibox.com/...</span>). <span class="todo">🔧 geração real</span></li>
+      <li>Ações: <b>Compartilhar no WhatsApp</b>, <b>Copiar link</b>, <b>Baixar QR code</b>. <span class="todo">🔧</span></li>
+      <li>Se físico: <b>rastreador de pedido</b> (Pedido → Preparo → Em rota → Entregue) com parceiro identificado. <span class="todo">🔧 status do parceiro</span></li>
+      <li>CTA: <b>"Ver como o destinatário vai receber"</b> (pré-visualiza a Jornada B).</li>
+    </ul>
+  </div>
+
+  <div style="height:8px;"></div>
+  <div class="sec-label" style="margin-top:6px;">Ainda na Jornada A</div>
+  <h2 class="sec" style="font-size:21px;">Outras telas do app</h2>
+  <div class="divider"></div>
+  <div class="grid2">
+    <div class="tcard">
+      <div class="t"><span class="dot" style="background:var(--green);"></span>Agenda</div>
+      <div class="d">Eventos e datas: aniversários, lembretes, quando alguém abre o presente. <span class="todo">🔧 dados reais</span></div>
+    </div>
+    <div class="tcard">
+      <div class="t"><span class="dot" style="background:var(--blue);"></span>Perfil</div>
+      <div class="d">Avatar, estatísticas (Presentes / Pessoas / Plano) e atalhos: Upgrade Pro, Conectar WhatsApp, Ser parceiro, Histórico. <span class="todo">🔧</span></div>
+    </div>
+    <div class="tcard" style="grid-column:1/-1;">
+      <div class="t"><span class="dot" style="background:var(--coral);"></span>11 · Upgrade Pro</div>
+      <div class="d">Comparativo Free × Pro (HD, sem marca, ilimitado, agendamento, notificação WhatsApp, trilhas exclusivas), preço <b>R$ 19,90/mês</b>, CTA "Assinar o Pro". <span class="todo">🔧 pagamento/assinatura real</span></div>
+    </div>
+  </div>
+
+  <div class="footer-brand">Tibox · Jornada A</div>
+</section>
+
+<!-- ░░ PAGE 5 — JOURNEY B + C ░░ -->
+<section class="page" data-pg="05">
+  <div class="journey b">
+    <div class="ji">B</div>
+    <div><div class="jt">Jornada B · Quem recebe o presente</div><div class="jd">Página pública, sem login — acessada pelo link único.</div></div>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag pub">10</span><span class="screen-title">Destinatário — desbloqueio</span></div>
+    <ul class="feat">
+      <li>Acessa o <b>link único</b> (<span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;">mytibox.com/nome</span>) e vê "Uma Tibox para você" + seu nome.</li>
+      <li><b>Disco da Tibox</b> (assinatura da marca): números no anel, botões Menu/Cancelar, mostrador e botão <b>Abrir</b>. O destinatário digita a <b>senha de 4 dígitos</b>.</li>
+      <li class="sub"><b>Senha incorreta</b> → feedback de erro + shake, limpa o campo.</li>
+      <li class="sub"><b>Senha correta</b> → animação "Parabéns =D / Tibox desbloqueada!" → revela o clipe.</li>
+      <li>Info de liberação (data + "senha enviada por quem ama você"). <span class="todo">🔧 validação de senha + regra de liberação por data</span></li>
+      <li><b>Revelação do clipe</b> em tela cheia: nome, mensagem, player com barra de progresso e CTA <b>"Compartilhar essa emoção"</b>. <span class="todo">🔧 reprodução + compartilhamento reais</span></li>
+    </ul>
+  </div>
+
+  <div style="height:14px;"></div>
+  <div class="journey c">
+    <div class="ji">C</div>
+    <div><div class="jt">Jornada C · Parceiro local</div><div class="jd">Captação de lead B2B — negócios que querem entregar presentes pela Tibox.</div></div>
+  </div>
+
+  <div class="screen">
+    <div class="screen-head"><span class="screen-tag b2b">12</span><span class="screen-title">Formulário "Seja parceiro"</span></div>
+    <ul class="feat">
+      <li>Bottom sheet acessível na Etapa 3 e no Perfil.</li>
+      <li>Campos: <b>Nome do negócio, Cidade, Tipo de produto/serviço, WhatsApp</b>.</li>
+      <li>Envio → tela de sucesso "Recebido! Nosso time vai te chamar em até 48h". <span class="todo">🔧 cadastro real do lead + notificação ao time</span></li>
+    </ul>
+  </div>
+
+  <div class="footer-brand">Tibox · Jornadas B & C</div>
+</section>
+
+<!-- ░░ PAGE 6 — BUILD SUMMARY ░░ -->
+<section class="page" data-pg="06">
+  <div class="sec-label">Handoff</div>
+  <h2 class="sec">O que precisa ser construído</h2>
+  <div class="divider"></div>
+  <p class="sec-intro" style="max-width:none;">Resumo de tudo que hoje está <b>simulado no protótipo</b> e precisa virar funcionalidade real. Esta é a base do escopo de desenvolvimento.</p>
+
+  <table class="build">
+    <thead><tr><th>Área</th><th>O que falta construir</th></tr></thead>
+    <tbody>
+      <tr><td class="area">Autenticação</td><td class="desc">Login Google/email, contas e sessão.</td></tr>
+      <tr><td class="area">IA / geração</td><td class="desc">Pipeline real: foto + música + mensagem → vídeo renderizado.</td></tr>
+      <tr><td class="area">Mídia</td><td class="desc">Upload e armazenamento de fotos / vídeo.</td></tr>
+      <tr><td class="area">Link &amp; QR</td><td class="desc">Geração de link único + QR + página pública do destinatário.</td></tr>
+      <tr><td class="area">Senha &amp; liberação</td><td class="desc">Definir/validar a senha de 4 dígitos + regra de liberação por data.</td></tr>
+      <tr><td class="area">Pagamentos</td><td class="desc">Compra de presentes físicos + assinatura do plano Pro.</td></tr>
+      <tr><td class="area">Marketplace de parceiros</td><td class="desc">Catálogo, preços e disponibilidade por cidade; rastreamento de pedido.</td></tr>
+      <tr><td class="area">Notificações</td><td class="desc">Integração WhatsApp (envio ao destinatário, avisos de abertura).</td></tr>
+      <tr><td class="area">Dados</td><td class="desc">Histórico de presentes, agenda/aniversários, contatos, perfil e estatísticas.</td></tr>
+      <tr><td class="area">Geolocalização</td><td class="desc">Seleção de cidade que filtra as opções de entrega.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="closing">
+    <div class="ct">Próximos passos sugeridos</div>
+    <div class="cd">A partir deste mapa, o ideal é converter cada item em <b>user stories / backlog</b> priorizado, definir o MVP (provavelmente Jornada A digital + Jornada B de desbloqueio) e isolar as integrações de maior risco — geração por IA e marketplace de parceiros — para validação técnica antecipada.</div>
+  </div>
+
+  <div class="footer-brand">Tibox · Handoff de desenvolvimento</div>
+</section>
+
+<script>
+  // Auto-print once fonts + layout are ready
+  (function () {
+    function go() { window.print(); }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { setTimeout(go, 500); });
+    } else {
+      window.addEventListener('load', function () { setTimeout(go, 700); });
+    }
+  })();
+</script>
+</body>
+</html>

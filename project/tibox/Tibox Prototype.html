@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tibox — Protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ── Tibox theme tokens — light default (bright, white-based) ── */
+  :root, [data-theme="light"] {
+    --bg: #FBFCFA;
+    --bg2: #FFFFFF;
+    --surface: rgba(34,46,24,0.045);
+    --surface-hi: rgba(34,46,24,0.085);
+    --surface-lo: rgba(34,46,24,0.025);
+    --border: rgba(34,46,24,0.11);
+    --border-hi: rgba(34,46,24,0.22);
+    --track: rgba(34,46,24,0.10);
+    --text: #2B2D2A;
+    --wordmark: #3A3B3D;
+    --text-dim: rgba(43,45,42,0.62);
+    --text-mute: rgba(43,45,42,0.40);
+    /* "gold" === Tibox green */
+    --gold: #6FB23A;
+    --gold-hi: #59951F;
+    --gold-lo: #4C8019;
+    --gold-grad-soft: linear-gradient(135deg, rgba(122,193,67,0.18) 0%, rgba(122,193,67,0.05) 100%);
+    --gold-soft-bg: rgba(122,193,67,0.12);
+    --gold-soft-border: rgba(122,193,67,0.34);
+    --success: #2563B0;
+    --success-bg: rgba(46,111,181,0.10);
+    --success-border: rgba(46,111,181,0.30);
+    --app-bg: #E9EEE3;
+    --backdrop: rgba(28,34,22,0.42);
+    --nav-bg: rgba(255,255,255,0.92);
+    --footer-fade-mid: rgba(251,252,250,0.88);
+    --shadow-card: 0 2px 6px rgba(34,46,24,0.05), 0 12px 28px rgba(34,46,24,0.07);
+    --shadow-gold: 0 8px 24px rgba(122,193,67,0.30);
+  }
+  [data-theme="dark"] {
+    --bg: #161A16;
+    --bg2: #1E231E;
+    --surface: rgba(255,255,255,0.045);
+    --surface-hi: rgba(255,255,255,0.08);
+    --surface-lo: rgba(255,255,255,0.025);
+    --border: rgba(255,255,255,0.09);
+    --border-hi: rgba(255,255,255,0.17);
+    --track: rgba(255,255,255,0.10);
+    --text: #F2F5EF;
+    --wordmark: #F2F5EF;
+    --text-dim: rgba(242,245,239,0.62);
+    --text-mute: rgba(242,245,239,0.38);
+    --gold: #8FD14F;
+    --gold-hi: #A6E06A;
+    --gold-lo: #6FB23A;
+    --gold-grad-soft: linear-gradient(135deg, rgba(143,209,79,0.18) 0%, rgba(122,193,67,0.06) 100%);
+    --gold-soft-bg: rgba(143,209,79,0.10);
+    --gold-soft-border: rgba(143,209,79,0.24);
+    --success: #5AB7F0;
+    --success-bg: rgba(90,183,240,0.12);
+    --success-border: rgba(90,183,240,0.30);
+    --app-bg: #0C100C;
+    --backdrop: rgba(0,0,0,0.6);
+    --nav-bg: rgba(26,30,26,0.86);
+    --footer-fade-mid: rgba(22,26,22,0.92);
+    --shadow-card: none;
+    --shadow-gold: 0 8px 24px rgba(143,209,79,0.30);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--app-bg); transition: background 280ms ease; }
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, system-ui, sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  #root { width: 100%; height: 100%; }
+  button { font-family: inherit; }
+  input, textarea { font-family: inherit; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 2px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes slideUp { from { transform: translateY(40px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+  @keyframes zoomIn { from { transform: scale(0.9); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  @keyframes pulse { 0%,100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1) } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) } }
+  @keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+  @keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: 0.3 } }
+  @keyframes shakeX { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-8px) } 40% { transform: translateX(8px) } 60% { transform: translateX(-5px) } 80% { transform: translateX(5px) } }
+
+  @media (max-width: 920px) {
+    .brand-col { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="__bundler_thumbnail" data-bg-color="#7AC143">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#7AC143"/>
+    <text x="600" y="430" font-family="'Quicksand', sans-serif" font-weight="700" font-size="200" fill="#FFFFFF" text-anchor="middle">tibox</text>
+    <path d="M430 470 C 540 452 660 452 770 470 C 757 560 700 575 600 575 C 500 575 443 560 430 470 Z" fill="#FFFFFF"/>
+  </svg>
+</template>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="app/icons.jsx"></script>
+<script type="text/babel" src="app/ui.jsx"></script>
+<script type="text/babel" src="app/screens-a.jsx"></script>
+<script type="text/babel" src="app/screens-b.jsx"></script>
+<script type="text/babel" src="app/app.jsx"></script>
+</body>
+</html>
